@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 基础知识练习</title>
+    <style>
+        /* 简单页面样式，让页面更美观 */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .tip {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript 基础知识点练习</h1>
+    <p class="tip">操作提示：按 F12 打开浏览器开发者工具，切换到【控制台】查看代码运行结果！</p>
+    <p>练习内容：变量定义 → 数据类型 → 表达式 → 流程控制 → 函数</p>
+
+    <script>
+        // ===================== 1. 变量的定义 =====================
+        // JS 定义变量的 3 种关键字：var(旧)、let(推荐)、const(常量)
+        let name = "小明";        // 可变变量：块级作用域，推荐使用
+        const age = 20;           // 常量：定义后不能修改值
+        var city = "北京";        // 旧语法：函数作用域，不推荐
+
+        // 修改变量（const 不能修改）
+        name = "小红";
+        console.log("===== 1. 变量定义 =====");
+        console.log("姓名：", name, "年龄：", age, "城市：", city);
+
+        // ===================== 2. 变量类型（数据类型） =====================
+        // 基本数据类型（6种）
+        let str = "Hello JS";     // 字符串 String
+        let num = 100;            // 数字 Number
+        let isStudent = true;     // 布尔 Boolean (true/false)
+        let empty = null;         // 空值 Null
+        let undef;                // 未定义 Undefined
+        let sym = Symbol("唯一"); // 符号 Symbol (ES6新增)
+
+        // 引用数据类型（Object）
+        let person = { name: "张三", gender: "男" }; // 对象
+        let hobbies = ["看书", " coding", "运动"];   // 数组（特殊对象）
+
+        console.log("\n===== 2. 数据类型 =====");
+        console.log("字符串类型：", typeof str);
+        console.log("数字类型：", typeof num);
+        console.log("对象类型：", typeof person);
+        console.log("数组：", hobbies);
+
+        // ===================== 3. 表达式 =====================
+        // 1. 算术表达式：+ - * / % ++ --
+        let a = 10, b = 3;
+        let sum = a + b;        // 加法
+        let remainder = a % b;  // 取余
+        a++; // 自增
+
+        // 2. 比较表达式：> < >= <= == === != !==
+        let compare1 = 10 > 5;    // true
+        let compare2 = "10" === 10; // 严格相等（类型+值都相同）→ false
+
+        // 3. 逻辑表达式：&&(与) ||(或) !(非)
+        let logic = true && false; // false
+
+        console.log("\n===== 3. 表达式 =====");
+        console.log("10+3=", sum, "10%3=", remainder);
+        console.log("10>5：", compare1, "严格相等：", compare2);
+
+        // ===================== 4. 流程控制 =====================
+        console.log("\n===== 4. 流程控制 =====");
+        // 4.1 if-else 条件判断
+        let score = 85;
+        if (score >= 90) {
+            console.log("成绩：优秀");
+        } else if (score >= 60) {
+            console.log("成绩：及格");
+        } else {
+            console.log("成绩：不及格");
+        }
+
+        // 4.2 switch 多条件判断
+        let week = 3;
+        switch (week) {
+            case 1: console.log("周一"); break;
+            case 2: console.log("周二"); break;
+            case 3: console.log("周三"); break;
+            default: console.log("其他日期");
+        }
+
+        // 4.3 for 循环（最常用）
+        console.log("for 循环 1-3：");
+        for (let i = 1; i <= 3; i++) {
+            console.log(i);
+        }
+
+        // 4.4 while 循环
+        let i = 1;
+        console.log("while 循环：");
+        while (i <= 2) {
+            console.log("循环次数：", i);
+            i++;
+        }
+
+        // ===================== 5. 函数 =====================
+        console.log("\n===== 5. 函数 =====");
+        // 5.1 函数声明（带参数+返回值）
+        function add(x, y) {
+            return x + y; // 返回计算结果
+        }
+        // 调用函数
+        let result = add(5, 3);
+        console.log("5+3 =", result);
+
+        // 5.2 函数表达式（匿名函数）
+        const sayHello = function (userName) {
+            console.log("你好，" + userName);
+        };
+        sayHello("小李");
+
+        // 5.3 箭头函数（ES6简化写法）
+        const multiply = (x, y) => x * y;
+        console.log("4*6 =", multiply(4, 6));
+    </script>
+</body>
+</html>
